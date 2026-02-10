@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geobi Electrical Appliances | Kwekwe, Zimbabwe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="geobiLogo.jpg" rel="icon">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #00a8e8;
+            --accent: #ffcc00;
+            --solar: #f39c12;
+            --battery: #27ae60;
+            --package1: #e74c3c;
+            --package2: #e67e22;
+            --package3: #f1c40f;
+            --package4: #2ecc71;
+            --package5: #3498db;
+            --package6: #9b59b6;
+            --light: #f8f9fa;
+            --dark: #333;
+            --success: #4caf50;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-img {
+            height: 60px;
+            width: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            transition: var(--transition);
+        }
+
+        .logo-img img:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            border-color: white;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .product-features li {
+            margin-bottom: 5px;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .product-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .product-category {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-appliance {
+            background-color: #e3f2fd;
+            color: var(--secondary);
+        }
+        
+        .category-solar {
+            background-color: #fff3e0;
+            color: var(--solar);
+        }
+        
+        .category-battery {
+            background-color: #e8f5e9;
+            color: var(--battery);
+        }
+        
+        .category-pump {
+            background-color: #e0f7fa;
+            color: #00838f;
+        }
+        
+        /* Services */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--secondary);
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            min-height: 60px;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .service-features li {
+            margin-bottom: 8px;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .service-features li:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Packages Section */
+        .packages-hero {
+            background: linear-gradient(135deg, var(--solar) 0%, #f1c40f 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .packages-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .packages-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .package-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .package-header {
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .package-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .package-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .package-price {
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+        
+        .package-content {
+            padding: 2rem;
+        }
+        
+        .package-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .package-features li {
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .package-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .package-comparison {
+            margin-top: 4rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .comparison-table th {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: #f0f8ff;
+        }
+        
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-right: 1rem;
+            min-width: 30px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .packages-hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .packages-container {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0;
+                margin-bottom: 0.5rem;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 10px;
+                background-color: rgba(255,255,255,0.1);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1.5rem;
+                right: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .packages-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 2.5rem 0;
+            }
+            
+            .packages-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .package-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+    <div class="logo-img">
+        <img src="geobiLogo.jpg" alt="Geobi Logo">
+    </div>
+    <div class="logo-text">Geobi<span>Electric</span></div>
+</div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#packages">Solar Packages</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Premium Electrical & Solar Solutions in Kwekwe</h1>
+            <p>Geobi provides top-quality electrical appliances, solar systems, and professional installation services. From wiring to solar integration, we're your trusted electrical experts.</p>
+            <a href="#packages" class="cta-button">View Solar Packages</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products-grid">
+                <!-- Original Products -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1571415060716-baff5f1c4bdf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Geyser">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category category-appliance">Home Appliance</span>
+                        <h3>Instant Geyser 15L</h3>
+                        <p class="product-price">$189.99</p>
+                        <p>Energy-efficient instant geyser with advanced safety features.</p>
+                        <ul class="product-features">
+                            <li>5-year warranty</li>
+                            <li>Auto shut-off</li>
+                            <li>Energy saving mode</li>
+                        </ul>
+                        <a href="#contact" class="cta-button" style="padding: 8px 20px; font-size: 0.9rem;">Inquire Now</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=958&q=80" alt="Stove">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category category-appliance">Home Appliance</span>
+                        <h3>Electric Stove 4-Burner</h3>
+                        <p class="product-price">$329.99</p>
+                        <p>Modern electric stove with glass top and precise temperature control.</p>
+                        <ul class="product-features">
+                            <li>Child lock</li>
+                            <li>Timer function</li>
+                            <li>Easy clean surface</li>
+                        </ul>
+                        <a href="#contact" class="cta-button" style="padding: 8px 20px; font-size: 0.9rem;">Inquire Now</a>
+                    </div>
+                </div>
+                
+                <!-- New Solar Products -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80" alt="Solar Panels">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category category-solar">Solar System</span>
+                        <h3>Solar Panels 400W</h3>
+                        <p class="product-price">From $299.99</p>
+                        <p>High-efficiency monocrystalline solar panels for residential and commercial use.</p>
+                        <ul class="product-features">
+                            <li>25-year performance warranty</li>
+                            <li>High efficiency cells</li>
+                            <li>Weather resistant</li>
+                        </ul>
+                        <a href="#packages" class="cta-button" style="padding: 8px 20px; font-size: 0.9rem;">View Packages</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1629654291665-68b20b5c2d24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Lithium Battery">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category category-battery">Battery</span>
+                        <h3>Lithium-ion Battery 5kWh</h3>
+                        <p class="product-price">$899.99</p>
+                        <p>Advanced lithium-ion battery for solar energy storage with long lifespan.</p>
+                        <ul class="product-features">
+                            <li>10-year warranty</li>
+                            <li>Deep cycle capability</li>
+                            <li>Smart BMS included</li>
+                        </ul>
+                        <a href="#packages" class="cta-button" style="padding: 8px 20px; font-size: 0.9rem;">View Packages</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#packages" class="cta-button">View All Solar Packages</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages">
+        <div class="packages-hero">
+            <div class="container">
+                <h1>Complete Solar Power Packages</h1>
+                <p>Ready-to-install solar solutions for homes and businesses. All packages include installation, accessories, and professional setup. Choose the perfect package for your energy needs.</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <h2 class="section-title">Our Solar Packages</h2>
+            
+            <div class="packages-container">
+                <!-- Package 1 -->
+                <div class="package-card">
+                    <div class="package-header" style="background: linear-gradient(135deg, var(--package1), #c0392b);">
+                        <div class="package-title">3KVA Solar Package</div>
+                        <div class="package-subtitle">Ideal for small homes & basic needs</div>
+                        <div class="package-price">$1100</div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li>3.5 KVA Hybrid inverter</li>
+                            <li>1 x 25.6V 150AH Lithium ION Battery</li>
+                            <li>3 x 300W Bifacial Solar Panels</li>
+                            <li>Complete mounting kit</li>
+                            <li>All necessary accessories</li>
+                            <li>Automatic Changeover switch</li>
+                            <li>Adjustable Voltage Switcher</li>
+                            <li>Professional Labour & Installation</li>
+                        </ul>
+                        <a href="#contact" class="cta-button" style="width: 100%; text-align: center; display: block;">Get This Package</a>
+                    </div>
+                    <div class="package-badge">Popular</div>
+                </div>
+                
+                <!-- Package 2 -->
+                <div class="package-card">
+                    <div class="package-header" style="background: linear-gradient(135deg, var(--package2), #d35400);">
+                        <div class="package-title">3.5KVA Solar Package</div>
+                        <div class="package-subtitle">Perfect for medium homes</div>
+                        <div class="package-price">$1250</div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li>3.5 KVA Hybrid inverter</li>
+                            <li>1 x 25.6V 200AH Lithium ION Battery</li>
+                            <li>5 x 300W Bifacial Solar Panels</li>
+                            <li>Complete mounting kit</li>
+                            <li>All necessary accessories</li>
+                            <li>Automatic Changeover switch</li>
+                            <li>Adjustable Voltage Switcher</li>
+                            <li>Professional Labour & Installation</li>
+                        </ul>
+                        <a href="#contact" class="cta-button" style="width: 100%; text-align: center; display: block;">Get This Package</a>
+                    </div>
+                </div>
+                
+                <!-- Package 3 -->
+                <div class="package-card">
+                    <div class="package-header" style="background: linear-gradient(135deg, var(--package3), #d4ac0d);">
+                        <div class="package-title">5.5KVA Solar Package</div>
+                        <div class="package-subtitle">For larger homes with more appliances</div>
+                        <div class="package-price">$1800</div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li>5.5 KVA Hybrid inverter</li>
+                            <li>1 x 51.2V 100AH Lithium ION Battery</li>
+                            <li>5 x 450W Bifacial Solar Panels</li>
+                            <li>Complete mounting kit</li>
+                            <li>All necessary accessories</li>
+                            <li>Automatic Changeover switch</li>
+                            <li>Adjustable Voltage Switcher</li>
+                            <li>Professional Labour & Installation</li>
+                        </ul>
+                        <a href="#contact" class="cta-button" style="width: 100%; text-align: center; display: block;">Get This Package</a>
+                    </div>
+                </div>
+                
+                <!-- Package 4 -->
+                <div class="package-card">
+                    <div class="package-header" style="background: linear-gradient(135deg, var(--package4), #27ae60);">
+                        <div class="package-title">6.2KVA Solar Package</div>
+                        <div class="package-subtitle">High capacity for energy-intensive homes</div>
+                        <div class="package-price">$2100</div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li>6.2 KVA Hybrid inverter</li>
+                            <li>1 x 51.2V 100AH Lithium ION Battery</li>
+                            <li>6 x 585W Bifacial Solar Panels</li>
+                            <li>Complete mounting kit</li>
+                            <li>All necessary accessories</li>
+                            <li>Automatic Changeover switch</li>
+                            <li>Adjustable Voltage Switcher</li>
+                            <li>Professional Labour & Installation</li>
+                        </ul>
+                        <a href="#contact" class="cta-button" style="width: 100%; text-align: center; display: block;">Get This Package</a>
+                    </div>
+                </div>
+                
+                <!-- Package 5 -->
+                <div class="package-card">
+                    <div class="package-header" style="background: linear-gradient(135deg, var(--package5), #2980b9);">
+                        <div class="package-title">6.5KVA Solar Package</div>
+                        <div class="package-subtitle">Premium solution for large households</div>
+                        <div class="package-price">$2700</div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li>6.5 KVA Hybrid inverter</li>
+                            <li>1 x 51.2V 200AH Lithium ION Battery</li>
+                            <li>7 x 450W Bifacial Solar Panels</li>
+                            <li>Complete mounting kit</li>
+                            <li>All necessary accessories</li>
+                            <li>Automatic Changeover switch</li>
+                            <li>Adjustable Voltage Switcher</li>
+                            <li>Professional Labour & Installation</li>
+                        </ul>
+                        <a href="#contact" class="cta-button" style="width: 100%; text-align: center; display: block;">Get This Package</a>
+                    </div>
+                </div>
+                
+                <!-- Package 6 -->
+                <div class="package-card">
+                    <div class="package-header" style="background: linear-gradient(135deg, var(--package6), #8e44ad);">
+                        <div class="package-title">10.2KVA Solar Package</div>
+                        <div class="package-subtitle">Commercial-grade for businesses</div>
+                        <div class="package-price">$3700</div>
+                    </div>
+                    <div class="package-content">
+                        <ul class="package-features">
+                            <li>10.2 KVA Hybrid inverter</li>
+                            <li>2 x 51.2V 200AH Lithium ION Battery</li>
+                            <li>10 x 450W Bifacial Solar Panels</li>
+                            <li>Complete mounting kit</li>
+                            <li>All necessary accessories</li>
+                            <li>Automatic Changeover switch</li>
+                            <li>Adjustable Voltage Switcher</li>
+                            <li>Professional Labour & Installation</li>
+                        </ul>
+                        <a href="#contact" class="cta-button" style="width: 100%; text-align: center; display: block;">Get This Package</a>
+                    </div>
+                    <div class="package-badge" style="background-color: var(--accent);">Best Value</div>
+                </div>
+            </div>
+            
+            <!-- Package Comparison Table -->
+            <div class="package-comparison">
+                <h2 class="section-title">Package Comparison</h2>
+                <div style="overflow-x: auto;">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>3KVA</th>
+                                <th>3.5KVA</th>
+                                <th>5.5KVA</th>
+                                <th>6.2KVA</th>
+                                <th>6.5KVA</th>
+                                <th>10.2KVA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Inverter</strong></td>
+                                <td>3.5 KVA Hybrid</td>
+                                <td>3.5 KVA Hybrid</td>
+                                <td>5.5 KVA Hybrid</td>
+                                <td>6.2 KVA Hybrid</td>
+                                <td>6.5 KVA Hybrid</td>
+                                <td>10.2 KVA Hybrid</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Battery</strong></td>
+                                <td>150AH Lithium</td>
+                                <td>200AH Lithium</td>
+                                <td>100AH Lithium</td>
+                                <td>100AH Lithium</td>
+                                <td>200AH Lithium</td>
+                                <td>2x 200AH Lithium</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Solar Panels</strong></td>
+                                <td>3 x 300W</td>
+                                <td>5 x 300W</td>
+                                <td>5 x 450W</td>
+                                <td>6 x 585W</td>
+                                <td>7 x 450W</td>
+                                <td>10 x 450W</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Power</strong></td>
+                                <td>900W</td>
+                                <td>1500W</td>
+                                <td>2250W</td>
+                                <td>3510W</td>
+                                <td>3150W</td>
+                                <td>4500W</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Price</strong></td>
+                                <td>$1100</td>
+                                <td>$1250</td>
+                                <td>$1800</td>
+                                <td>$2100</td>
+                                <td>$2700</td>
+                                <td>$3700</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best For</strong></td>
+                                <td>Small Homes</td>
+                                <td>Medium Homes</td>
+                                <td>Large Homes</td>
+                                <td>Energy-Intensive</td>
+                                <td>Premium Homes</td>
+                                <td>Businesses</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background-color: var(--light);">
+        <div class="container">
+            <h2 class="section-title">Our Professional Services</h2>
+            <div class="services-container">
+                <!-- Updated Services -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Electrical Installation Experts</h3>
+                    <p>Certified electricians for all your electrical installation needs. We ensure safe, code-compliant installations for residential and commercial properties.</p>
+                    <ul class="service-features">
+                        <li>New building wiring</li>
+                        <li>DB board installation</li>
+                        <li>Lighting systems</li>
+                        <li>Safety switch installation</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Solar System Integration</h3>
+                    <p>Complete solar power solutions from design to installation. We specialize in grid-tied and off-grid solar systems for homes and businesses.</p>
+                    <ul class="service-features">
+                        <li>Solar panel installation</li>
+                        <li>Inverter setup</li>
+                        <li>Battery storage systems</li>
+                        <li>Solar system monitoring</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Maintenance & Upgrades</h3>
+                    <p>Regular maintenance and system upgrades to ensure optimal performance and safety of your electrical and solar installations.</p>
+                    <ul class="service-features">
+                        <li>Preventive maintenance</li>
+                        <li>System performance checks</li>
+                        <li>Technology upgrades</li>
+                        <li>Energy efficiency audits</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>Room 7, Business Bay, Kwekwe, Zimbabwe</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p>+263 77 123 4567<br>+263 71 987 6543 (Emergency)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email Address</h4>
+                            <p>info@geobi.co.zw<br>sales@geobi.co.zw</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Mon-Fri: 7:30 AM - 6:00 PM</p>
+                            <p>Sat: 8:00 AM - 4:00 PM</p>
+                            <p>Sun: 9:00 AM - 1:00 PM (Emergency only)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Request a Package or Service</h3>
+                    <form id="contactForm">
+                        <div style="margin-bottom: 1rem;">
+                            <input type="text" placeholder="Your Name" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <input type="tel" placeholder="Phone Number" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                                <option value="">Select Package/Service</option>
+                                <option value="package1">3KVA Solar Package - $1100</option>
+                                <option value="package2">3.5KVA Solar Package - $1250</option>
+                                <option value="package3">5.5KVA Solar Package - $1800</option>
+                                <option value="package4">6.2KVA Solar Package - $2100</option>
+                                <option value="package5">6.5KVA Solar Package - $2700</option>
+                                <option value="package6">10.2KVA Solar Package - $3700</option>
+                                <option value="installation">Electrical Installation</option>
+                                <option value="maintenance">Maintenance & Upgrades</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <textarea placeholder="Your Message or Additional Requirements" rows="5" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%; border: none; cursor: pointer;">Send Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7548.068593753884!2d29.80756780000001!3d-18.929875999999986!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2szw!4v1765894011411!5m2!1sen!2szw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div>
+                    <div class="footer-logo">Geobi<span>Electric</span></div>
+                    <p>Your trusted partner for electrical appliances, solar solutions, and professional installation services in Kwekwe and surrounding areas.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#home" style="color: #ccc; text-decoration: none;">Home</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#products" style="color: #ccc; text-decoration: none;">Products</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#packages" style="color: #ccc; text-decoration: none;">Solar Packages</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Top Packages</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#packages" style="color: #ccc; text-decoration: none;">3KVA Package - $1100</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#packages" style="color: #ccc; text-decoration: none;">5.5KVA Package - $1800</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#packages" style="color: #ccc; text-decoration: none;">10.2KVA Package - $3700</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#contact" style="color: #ccc; text-decoration: none;">Custom Package</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Our Services</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Electrical Installation</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Solar Integration</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#services" style="color: #ccc; text-decoration: none;">Maintenance & Upgrades</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#contact" style="color: #ccc; text-decoration: none;">Get a Quote</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Geobi Electrical Appliances & Solar Solutions. All rights reserved. | Room 7, Business Bay, Kwekwe, Zimbabwe</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if(mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+        
+        // Form submission handling
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your request! We will contact you within 24 hours.');
+            contactForm.reset();
+        });
+        
+        // Add animation to elements when they scroll into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe product, service, and package cards
+        document.querySelectorAll('.product-card, .service-card, .package-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Add hover effect to comparison table rows
+        document.querySelectorAll('.comparison-table tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f0f8ff';
+            });
+            row.addEventListener('mouseleave', function() {
+                if(this.rowIndex % 2 === 0) {
+                    this.style.backgroundColor = '#f9f9f9';
+                } else {
+                    this.style.backgroundColor = 'white';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
